@@ -9,6 +9,16 @@
   };
   let info = { ...HC.instellingen };
 
+  // Wie de site opent of ververst, begint altijd bovenaan. Links binnen de site en de terugknop werken gewoon.
+  const komst = performance.getEntriesByType("navigation")[0]?.type;
+  if (komst === "reload" || (komst === "navigate" && !document.referrer.startsWith(location.origin + "/"))) {
+    history.scrollRestoration = "manual";
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    const boven = () => scrollTo({ top: 0, behavior: "instant" });
+    boven();
+    addEventListener("load", () => { boven(); requestAnimationFrame(boven); setTimeout(() => { history.scrollRestoration = "auto"; }, 300); }, { once: true });
+  }
+
   // Menu
   const knop = document.getElementById("menuknop"), menu = document.getElementById("menu");
   const zet = (o) => { menu.classList.toggle("open", o); knop.setAttribute("aria-expanded", o); knop.textContent = o ? "Sluiten" : "Menu"; };
