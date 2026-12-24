@@ -74,6 +74,9 @@
   // Offerteformulier
   const f = document.getElementById("aanvraag");
   if (f) {
+    // De vaste knop verdwijnt zolang het formulier in beeld is, zodat hij niets bedekt.
+    const zweef = document.getElementById("zweef");
+    new IntersectionObserver(([e]) => zweef.classList.toggle("weg", e.isIntersecting)).observe(f);
     const m = f.querySelector(".melding"), b = f.querySelector("button");
     const meld = (t, fout) => { m.textContent = t; m.classList.toggle("fout", !!fout); m.hidden = false; };
     f.addEventListener("input", (e) => e.target.removeAttribute("aria-invalid"));
