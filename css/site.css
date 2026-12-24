@@ -25,10 +25,10 @@ p{margin:.8em 0;max-width:64ch}img{max-width:100%;display:block}a{color:inherit}
 @media(hover:hover) and (min-width:1101px){.sub-menu:hover #dienstenlijst{display:block}}
 #menuknop{display:none}
 
-.hero{position:relative;background:var(--diep);color:#fff}
+.hero{position:relative;overflow:clip;background:var(--diep);color:#fff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,440px);align-items:center;min-height:clamp(670px,42vw,840px);padding-top:94px}
 .hero p{font-size:1.15rem;max-width:44ch}.knoppen{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:1.6em!important}.knoppen .lijn{font-size:1rem}
-.beeld{position:absolute;left:calc(50% - 130px);top:72px;width:calc(50% + 130px);height:calc(100% - 72px);border-radius:90px 0 0 0;object-fit:cover;object-position:100% 20%}.magazijn{object-position:35% 50%}.nieuw{object-position:35% 50%}.ramen{object-position:40% 50%}.ploeg{object-position:30% 50%}.zuig{object-position:45% 50%}
+.kader{position:absolute;left:calc(50% - 130px);top:72px;width:calc(50% + 130px);height:calc(100% - 72px);border-radius:90px 0 0 0;overflow:hidden}.beeld{width:100%;height:100%;object-fit:cover;object-position:100% 20%}.magazijn{object-position:35% 50%}.nieuw{object-position:35% 50%}.ramen{object-position:40% 50%}.ploeg{object-position:30% 50%}.zuig{object-position:45% 50%}
 .hero.contactkop .wrap{min-height:0;padding:150px 0 0}.tekstpagina{padding-top:150px!important}.contactkop+.offerte{padding-top:40px!important}
 
 .feiten{border-bottom:1px solid var(--lijn)}.cijfers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cijfers>div{padding:30px 28px;border-left:1px solid var(--lijn)}.cijfers>div:first-child{padding-left:0;border:0}
@@ -75,7 +75,7 @@ footer .klein{display:flex;justify-content:space-between;gap:20px;border-top:1px
 .belbalk{display:none}
 .zweef{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:24px;z-index:8;min-height:54px;box-shadow:0 8px 24px #0a225940;transition:opacity .2s,visibility .2s,background .15s}.zweef.weg{opacity:0;visibility:hidden}
 
-@media(max-width:1240px){.hero .wrap{min-height:0;padding:140px 0 48px;grid-template-columns:minmax(0,1fr)}.beeld{position:static;width:100%;height:auto;aspect-ratio:16/9;border-radius:48px 48px 0 0}}
+@media(max-width:1240px){.hero .wrap{min-height:0;padding:140px 0 48px;grid-template-columns:minmax(0,1fr)}.kader{position:static;width:100%;height:auto;aspect-ratio:16/9;border-radius:48px 48px 0 0}}
 @media(max-width:1100px){
 .bar{height:70px;padding:0 12px 0 26px}.logo img{height:52px}
 #menuknop{display:block;min-height:46px;padding:8px 20px;border:0;border-radius:99px;background:var(--blauw);color:#fff;font:700 1rem Figtree,sans-serif}
@@ -85,9 +85,22 @@ footer .klein{display:flex;justify-content:space-between;gap:20px;border-top:1px
 }
 @media(max-width:860px){.kaarten{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
-.hero .wrap{padding:124px 0 36px}.beeld{border-radius:32px 32px 0 0}.hero p{font-size:1.08rem}.beeld{aspect-ratio:4/3}
+.hero .wrap{padding:124px 0 36px}.kader{border-radius:32px 32px 0 0}.hero p{font-size:1.08rem}.kader{aspect-ratio:4/3}
 .cijfers,.werk ol,.redenen>div,form{grid-template-columns:minmax(0,1fr)}.cijfers>div,.cijfers>div:first-child{padding:16px 0;border:0;border-top:1px solid var(--lijn)}.cijfers>div:first-child{border:0}
 .foot{flex-direction:column}
 .belbalk{display:flex;position:sticky;bottom:0;z-index:9;background:#fff;gap:10px;padding:10px 16px;box-shadow:0 -4px 18px #0a225926}.belbalk a{flex:1}.zweef{right:16px;bottom:16px}.belbalk:not([hidden])+.zweef{bottom:86px}
+}
+/* Beweging: alleen als de bezoeker dat toelaat. Zonder JavaScript is alles gewoon zichtbaar. */
+@media(prefers-reduced-motion:no-preference){
+@keyframes op{from{opacity:0;transform:translateY(28px)}}
+@keyframes zij{from{opacity:0;transform:translateX(60px)}}
+@keyframes zoom{from{transform:scale(1.14)}}
+.hero h1,.hero .tekst p{animation:op .8s cubic-bezier(.2,.7,.2,1) backwards}.hero .tekst p{animation-delay:.12s}.hero .tekst .knoppen{animation-delay:.24s}
+.kader{animation:zij .9s cubic-bezier(.2,.7,.2,1) backwards}.beeld{animation:zoom 9s cubic-bezier(.2,.6,.3,1) backwards}
+.zweef{animation:op .6s .9s ease-out backwards}
+.wacht{opacity:0}.toon{animation:op .75s var(--d,0s) cubic-bezier(.2,.7,.2,1) backwards}
+.kaarten article,.links a,.redenen article,.werk ol li{transition:box-shadow .25s,transform .25s}.kaarten img{transition:transform .6s ease-out;transform-origin:50% 100%}
+.btn:not(.zweef){transition:background .15s,transform .15s}.btn:active{transform:scale(.97)}
+@media(hover:hover){.kaarten article:hover,.links a:hover,.redenen article:hover,.werk ol li:hover{transform:translateY(-6px);box-shadow:0 16px 36px #0a22591f}.kaarten article:hover img{transform:scale(1.07)}.btn:hover{transform:translateY(-2px)}}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

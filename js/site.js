@@ -71,6 +71,33 @@
     }).catch(console.warn);
   }
 
+  // Beweging bij het scrollen (niet als de bezoeker minder beweging wil)
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const tel = (e) => {
+      const n = parseInt(e.dataset.tel, 10), rest = e.dataset.tel.slice(String(n).length), t0 = performance.now();
+      const stap = (t) => {
+        const d = Math.min(Math.max((t - t0) / 1300, 0), 1);
+        e.textContent = Math.round(n * (1 - (1 - d) ** 3)) + rest;
+        if (d < 1) requestAnimationFrame(stap);
+      };
+      requestAnimationFrame(stap);
+    };
+    const kijk = new IntersectionObserver((rijen) => rijen.forEach(({ isIntersecting, target: e }) => {
+      if (!isIntersecting) return;
+      kijk.unobserve(e);
+      e.classList.replace("wacht", "toon");
+      $$("[data-tel]", e).forEach(tel);
+    }), { rootMargin: "0px 0px -8% 0px" });
+    $$(".cijfers strong").forEach((e) => { if (/^\d+\+?$/.test(e.textContent)) e.dataset.tel = e.textContent; });
+    $$("main>section:not(.hero) h2,.cijfers>div,.kaarten article,.werk li,.blok>*,.redenen article,.uitleg dl>div,.links a,.tags li,.vragen li").forEach((e) => {
+      if (e.closest(".offerte,.tekstpagina") || e.parentElement.closest(".wacht")) return;
+      const nr = [...e.parentElement.children].filter((x) => x.tagName === e.tagName).indexOf(e);
+      e.style.setProperty("--d", Math.min(nr, 6) * 0.09 + "s");
+      e.classList.add("wacht");
+      kijk.observe(e);
+    });
+  }
+
   // Offerteformulier
   const f = document.getElementById("aanvraag");
   if (f) {
