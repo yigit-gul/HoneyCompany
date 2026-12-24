@@ -20,5 +20,5 @@ Kop en voet staan in elke pagina apart: pas ze overal aan.
 ## Beeld
 
 - `img/oplevering*.webp`: Tima Miroshnichenko via [Pexels](https://www.pexels.com/photo/group-of-people-cleaning-a-dining-room-6197108/), Pexels-licentie (gratis, ook commercieel). Werkkledij zwart gekleurd en logo digitaal op de werkkledij gezet.
-- `img/dweilen*.webp`: [Unsplash](https://unsplash.com/s/photos/professional-cleaner), foto-id 1669101602108-fa5ba89507ee, Unsplash-licentie.
+- `img/ramen*.webp`: Pexels-foto 6197123, werkkledij zwart gekleurd, logo digitaal toegevoegd. Pexels-licentie.
 - `img/team*.webp`: Pexels-foto 6195129, werkkledij zwart gekleurd, merklabel verwijderd, logo digitaal toegevoegd. `img/fitness*.webp`: Pexels-foto 4716814. `img/stofzuigen*.webp`: Pexels-foto 6195275, werkkledij zwart gekleurd, logo digitaal toegevoegd. Pexels-licentie.

@@ -28,7 +28,7 @@ p{margin:.8em 0;max-width:64ch}img{max-width:100%;display:block}a{color:inherit}
 .hero{position:relative;background:var(--diep);color:#fff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,440px);align-items:center;min-height:clamp(670px,42vw,840px);padding-top:94px}
 .hero p{font-size:1.15rem;max-width:44ch}.knoppen{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:1.6em!important}.knoppen .lijn{font-size:1rem}
-.beeld{position:absolute;left:calc(50% - 130px);top:72px;width:calc(50% + 130px);height:calc(100% - 72px);border-radius:90px 0 0 0;object-fit:cover;object-position:100% 20%}.magazijn{object-position:35% 50%}.nieuw{object-position:35% 50%}.dweil{object-position:60% 50%}.ploeg{object-position:30% 50%}.zuig{object-position:45% 50%}
+.beeld{position:absolute;left:calc(50% - 130px);top:72px;width:calc(50% + 130px);height:calc(100% - 72px);border-radius:90px 0 0 0;object-fit:cover;object-position:100% 20%}.magazijn{object-position:35% 50%}.nieuw{object-position:35% 50%}.ramen{object-position:40% 50%}.ploeg{object-position:30% 50%}.zuig{object-position:45% 50%}
 .hero.contactkop .wrap{min-height:0;padding:150px 0 0}.tekstpagina{padding-top:150px!important}.contactkop+.offerte{padding-top:40px!important}
 
 .feiten{border-bottom:1px solid var(--lijn)}.cijfers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.cijfers>div{padding:30px 28px;border-left:1px solid var(--lijn)}.cijfers>div:first-child{padding-left:0;border:0}
