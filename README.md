@@ -19,4 +19,4 @@ Kop en voet staan in elke pagina apart: pas ze overal aan.
 
 ## Beeld
 
-- `img/oplevering*.webp`: Tima Miroshnichenko via [Pexels](https://www.pexels.com/photo/group-of-people-cleaning-a-dining-room-6197108/), Pexels-licentie (gratis, ook commercieel). Werkkledij blauw gekleurd en logo digitaal op de werkkledij gezet.
+- `img/oplevering*.webp`: Tima Miroshnichenko via [Pexels](https://www.pexels.com/photo/group-of-people-cleaning-a-dining-room-6197108/), Pexels-licentie (gratis, ook commercieel). Werkkledij zwart gekleurd en logo digitaal op de werkkledij gezet.
