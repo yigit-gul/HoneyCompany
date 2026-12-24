@@ -71,6 +71,13 @@
     }).catch(console.warn);
   }
 
+  // De beweging bovenaan start pas als de foto geladen is (de pagina zelf wacht hoogstens 2,5 seconden)
+  const html = document.documentElement, foto = document.querySelector(".beeld");
+  const start = () => requestAnimationFrame(() => requestAnimationFrame(() => html.classList.remove("laadt")));
+  if (foto) foto.decode().then(start, start); else start();
+  // Terug via de terugknop: speel opnieuw
+  addEventListener("pageshow", (e) => { if (e.persisted) { html.classList.add("laadt"); start(); } });
+
   // Beweging bij het scrollen (niet als de bezoeker minder beweging wil)
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const tel = (e) => {

@@ -97,6 +97,7 @@ footer .klein{display:flex;justify-content:space-between;gap:20px;border-top:1px
 @keyframes zoom{from{transform:scale(1.14)}}
 .hero h1,.hero .tekst p{animation:op .8s cubic-bezier(.2,.7,.2,1) backwards}.hero .tekst p{animation-delay:.12s}.hero .tekst .knoppen{animation-delay:.24s}
 .kader{animation:zij .9s cubic-bezier(.2,.7,.2,1) backwards}.beeld{animation:zoom 9s cubic-bezier(.2,.6,.3,1) backwards}
+.laadt .kader,.laadt .beeld{animation:none}.laadt .kader{opacity:0}
 .zweef{animation:op .6s .9s ease-out backwards}
 .wacht{opacity:0}.toon{animation:op .75s var(--d,0s) cubic-bezier(.2,.7,.2,1) backwards}
 .kaarten article,.links a,.redenen article,.werk ol li{transition:box-shadow .25s,transform .25s}.kaarten img{transition:transform .6s ease-out;transform-origin:50% 100%}
