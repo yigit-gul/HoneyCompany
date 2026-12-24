@@ -16,3 +16,7 @@ Kop en voet staan in elke pagina apart: pas ze overal aan.
 4. OVH: DNS-records naar GitHub Pages, en DNSSEC meteen op **Enabled**.
 5. Controleren via Google DNS: `https://dns.google/query?name=DOMEIN&type=A` (Status 0, juiste IP's), ook voor `www` en type `AAAA`.
 6. Pas daarna "Enforce HTTPS" aanzetten en testen via 4G/Proximus en in de Instagram-browser.
+
+## Beeld
+
+- `img/oplevering*.webp`: Tima Miroshnichenko via [Pexels](https://www.pexels.com/photo/group-of-people-cleaning-a-dining-room-6197108/), Pexels-licentie (gratis, ook commercieel). Werkkledij blauw gekleurd en logo digitaal toegevoegd.
