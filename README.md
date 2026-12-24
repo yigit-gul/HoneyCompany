@@ -2,7 +2,7 @@
 
 Statische website (HTML/CSS/JS). Deze repository is de **testsite**; ze staat volledig los van BarberHB.
 
-- `index.html` en drie dienstpagina's, `privacy.html`, `beheer.html` (beheerpaneel)
+- `index.html`, drie dienstpagina's, `wie-zijn-wij.html`, `waarom-voor-ons-kiezen.html`, `contact.html`, `privacy.html`, `beheer.html` (beheerpaneel)
 - `js/config.js`: Supabase-URL en publishable sleutel, plus reservegegevens voor contact
 - `supabase/schema.sql`: tabellen en beveiliging, uitvoeren in een eigen Supabase-project
 

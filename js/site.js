@@ -14,6 +14,11 @@
   const zet = (o) => { menu.classList.toggle("open", o); knop.setAttribute("aria-expanded", o); knop.textContent = o ? "Sluiten" : "Menu"; };
   knop.addEventListener("click", () => zet(!menu.classList.contains("open")));
   menu.addEventListener("click", (e) => e.target.closest("a") && zet(false));
+  const dk = document.getElementById("dienstenknop"), sub = dk.parentElement;
+  const klap = (o) => { sub.classList.toggle("open", o); dk.setAttribute("aria-expanded", o); };
+  dk.addEventListener("click", () => klap(!sub.classList.contains("open")));
+  addEventListener("click", (e) => { if (!sub.contains(e.target)) klap(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && sub.classList.contains("open")) { klap(false); dk.focus(); } });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("open")) { zet(false); knop.focus(); } });
 
   // Contactgegevens: alleen tonen wat ingevuld is
