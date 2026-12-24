@@ -22,3 +22,5 @@ Kop en voet staan in elke pagina apart: pas ze overal aan.
 - `img/oplevering*.webp`: Tima Miroshnichenko via [Pexels](https://www.pexels.com/photo/group-of-people-cleaning-a-dining-room-6197108/), Pexels-licentie (gratis, ook commercieel). Werkkledij zwart gekleurd en logo digitaal op de werkkledij gezet.
 - `img/ramen*.webp`: Pexels-foto 6197123, werkkledij zwart gekleurd, logo digitaal toegevoegd. Pexels-licentie.
 - `img/team*.webp`: Pexels-foto 6195129, werkkledij zwart gekleurd, merklabel verwijderd, logo digitaal toegevoegd. `img/fitness*.webp`: Pexels-foto 4716814. `img/stofzuigen*.webp`: Pexels-foto 6195275, werkkledij zwart gekleurd, logo digitaal toegevoegd. Pexels-licentie.
+
+Video bovenaan de startpagina (`video/start*.mp4`): montage van gratis Pexels-clips 6195516, 6195520, 6195524, 6195525, 6195531 en 13422071 (https://www.pexels.com/video/<nummer>/). Werkkledij digitaal zwart gemaakt, geen logo toegevoegd. Dit zijn acteurs, geen medewerkers: vervang de video bij voorkeur door eigen beelden van de klant.

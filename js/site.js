@@ -88,6 +88,21 @@
   // Terug via de terugknop: speel opnieuw
   addEventListener("pageshow", (e) => { if (e.persisted) { html.classList.add("laadt"); start(); } });
 
+  // Video bovenaan de startpagina: niet bij "minder beweging" of databesparing, wel altijd te pauzeren
+  const film = document.querySelector(".doek video"), pauze = document.getElementById("pauze");
+  if (film && !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData) {
+    film.muted = true;
+    film.src = innerWidth > 700 ? film.dataset.groot : film.dataset.klein;
+    film.addEventListener("playing", () => { film.classList.add("speelt"); pauze.hidden = false; }, { once: true });
+    const speel = () => film.play().catch(() => { pauze.hidden = false; toon(); });
+    const toon = () => { pauze.classList.toggle("stil", film.paused); pauze.setAttribute("aria-label", film.paused ? "Video afspelen" : "Video pauzeren"); };
+    film.addEventListener("play", toon); film.addEventListener("pause", toon);
+    let gestopt = false;
+    pauze.addEventListener("click", () => { gestopt = !film.paused; if (gestopt) film.pause(); else speel(); });
+    // Buiten beeld staat de video stil, dat spaart batterij
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting) film.pause(); else if (!gestopt) speel(); }).observe(film);
+  }
+
   // Beweging bij het scrollen (niet als de bezoeker minder beweging wil)
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const tel = (e) => {
