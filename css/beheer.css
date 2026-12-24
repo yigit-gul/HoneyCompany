@@ -1,0 +1,9 @@
+.beheer header{background:var(--blauw);padding:14px 0}.beheer header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:56px}
+.beheer main{padding:32px 0 80px}.beheer main section{padding:36px 0 0!important}
+.beheer form,.kaart{border:1.5px solid var(--lijn);border-radius:20px;padding:22px;margin:16px 0}
+#login{max-width:440px;margin:40px auto}.tabs{display:flex;flex-wrap:wrap;gap:6px 24px}.tabs a{padding:10px 0;font-weight:700}
+.kaart h3{font-size:1.2rem}.kaart p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}.kaart.klaar{opacity:.6}
+.acties{display:flex;flex-wrap:wrap;gap:12px;grid-column:1/-1}.acties .btn{min-height:44px}.btn.weg{background:#fde7e5;color:#8c1d18}
+.vink{display:flex!important;align-items:center;gap:10px}.vink input{width:24px;min-height:24px;margin:0}
+.dag{grid-column:1/-1;display:grid;grid-template-columns:110px 1fr 1fr;gap:12px;align-items:center;font-weight:600}
+#melding{position:sticky;top:10px;z-index:5}
