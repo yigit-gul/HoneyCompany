@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beheer | Honey Company</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/beheer.css">
+</head>
+<body class="beheer">
+<header><div class="wrap"><a href="index.html"><img src="img/logo-wit.svg" height="56" width="108" alt="Honey Company, naar de website"></a><button class="btn wit" id="uit" hidden>Afmelden</button></div></header>
+<main class="wrap">
+<p class="melding" id="melding" role="status" hidden></p>
+<form id="login" hidden><h1 class="breed">Beheer</h1>
+<label class="breed" for="lm">E-mail<input id="lm" type="email" autocomplete="username" required></label>
+<label class="breed" for="lw">Wachtwoord<input id="lw" type="password" autocomplete="current-password" required></label>
+<button class="btn breed">Aanmelden</button></form>
+<div id="paneel" hidden>
+<nav class="tabs" aria-label="Onderdelen"><a href="#s-aanvragen">Aanvragen</a><a href="#s-diensten">Diensten en prijzen</a><a href="#s-uren">Openingsuren</a><a href="#s-contact">Contact</a></nav>
+<section id="s-aanvragen"><h2>Aanvragen</h2><div id="aanvragen"></div></section>
+<section id="s-diensten"><h2>Diensten en prijzen</h2><p>Laat de prijs leeg om "Op offerte" te tonen.</p><div id="diensten"></div><button class="btn" id="nieuw">Dienst toevoegen</button></section>
+<section id="s-uren"><h2>Openingsuren</h2><p>Laat beide velden leeg als u die dag gesloten bent.</p><form id="uren"></form></section>
+<section id="s-contact"><h2>Contactgegevens</h2><form id="contact"></form></section>
+</div>
+</main>
+<script src="js/config.js"></script><script src="js/supabase.js"></script><script src="js/beheer.js"></script>
+</body>
+</html>

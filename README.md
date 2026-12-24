@@ -1,2 +1,18 @@
-# HoneyCompany
-website bouwen voor HoneyCompany
+# Honey Company
+
+Statische website (HTML/CSS/JS). Deze repository is de **testsite**; ze staat volledig los van BarberHB.
+
+- `index.html` en drie dienstpagina's, `privacy.html`, `beheer.html` (beheerpaneel)
+- `js/config.js`: Supabase-URL en publishable sleutel, plus reservegegevens voor contact
+- `supabase/schema.sql`: tabellen en beveiliging, uitvoeren in een eigen Supabase-project
+
+Kop en voet staan in elke pagina apart: pas ze overal aan.
+
+## Zet live (pas na akkoord)
+
+1. Bestanden naar de aparte live-repository.
+2. `<meta name="robots" content="noindex,nofollow">` weghalen, behalve in `beheer.html`.
+3. GitHub Pages aanzetten en het domein als custom domain instellen.
+4. OVH: DNS-records naar GitHub Pages, en DNSSEC meteen op **Enabled**.
+5. Controleren via Google DNS: `https://dns.google/query?name=DOMEIN&type=A` (Status 0, juiste IP's), ook voor `www` en type `AAAA`.
+6. Pas daarna "Enforce HTTPS" aanzetten en testen via 4G/Proximus en in de Instagram-browser.

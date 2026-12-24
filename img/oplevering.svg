@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#4f93f5"/><stop offset="1" stop-color="#d9eaff"/></linearGradient><linearGradient id="f" x2="0" y2="1"><stop stop-color="#ffc661"/><stop offset="1" stop-color="#ffa41b"/></linearGradient><clipPath id="g"><path d="M120 110h560v560H120z"/></clipPath></defs>
+<path fill="#e9f1fd" d="M0 0h800v900H0z"/><path fill="#d3e2f8" d="M0 0h70v760H0z"/>
+<path fill="#00389b" d="M100 90h600v600H100z"/><path fill="url(#s)" d="M120 110h560v560H120z"/>
+<g clip-path="url(#g)"><circle cx="590" cy="200" r="46" fill="#ffd27f"/><g fill="#fff"><path d="M500 300q10-34 46-26 20-36 56-10 40-4 40 36z"/></g>
+<g fill="#9fc3f6"><path d="M120 420h110v250H120zM560 380h120v290H560z"/></g><path fill="#fff" d="M330 330h190v340H330z"/><g fill="#6f9fe6"><path d="M350 356h40v44h-40zM406 356h40v44h-40zM462 356h40v44h-40zM350 424h40v44h-40zM406 424h40v44h-40zM462 424h40v44h-40zM350 492h40v44h-40zM406 492h40v44h-40zM462 492h40v44h-40z"/></g>
+<g stroke="#ffa41b" stroke-width="10" fill="none"><path d="M260 670V180M160 200h270M260 180l-70 20M260 180l130 20M390 200v80"/></g>
+<!-- stof op het nog vuile deel -->
+<path fill="#d9c49b" opacity=".72" d="M120 110h360q30 90-10 180-50 110 20 210 20 90-30 170H120z"/>
+<g fill="#b99b62" opacity=".6"><circle cx="170" cy="190" r="10"/><circle cx="300" cy="260" r="14"/><circle cx="210" cy="360" r="8"/><circle cx="380" cy="180" r="9"/><circle cx="180" cy="540" r="14"/><circle cx="330" cy="440" r="8"/><circle cx="260" cy="620" r="11"/></g>
+<path fill="#fff" opacity=".4" d="M600 110h50L520 400v-90z"/></g>
+<path fill="#00389b" d="M120 384h560v12H120z" opacity=".95"/>
+<path fill="#fff" d="M80 690h640v24H80z"/>
+<path fill="url(#f)" d="M0 760h800v140H0z"/><path fill="#fff" d="M0 744h800v16H0z"/>
+<g fill="#e08a0a" opacity=".5"><path d="M0 806h800v5H0zM0 858h800v5H0zM210 760h5v46h-5zM430 811h5v47h-5zM620 760h5v46h-5z"/></g>
+<!-- emmer -->
+<path fill="none" stroke="#0a1f4d" stroke-width="7" d="M104 772q50-84 100 0"/><path fill="#00389b" d="M94 770h120l-14 90h-92z"/><path fill="#2f66c8" d="M94 770h120l-3 18H97z"/><path fill="#fff" d="M104 770q8-24 26-14 14-22 32 0 20-12 40 14z"/>
+<!-- persoon met raamtrekker -->
+<ellipse cx="560" cy="872" rx="130" ry="14" fill="#c97800" opacity=".5"/>
+<path fill="#0a1f4d" d="M498 670h112l12 188h-46l-20-130-22 130h-46z"/><path fill="#fff" d="M482 856h54v16h-68q0-16 14-16zM580 856h46v16h-60q0-16 14-16z"/>
+<path fill="#ffa41b" d="M490 690q-10-170 12-196 14-18 54-18t54 20q18 40 6 194z"/><path fill="#fff" d="M489 610h131v16H489z"/>
+<path fill="#c98a5c" d="M538 446h36v44h-36z"/><path fill="#8d5a38" d="M518 392h74v38q0 36-36 36-38 0-38-38z"/><path fill="#7c4d2f" d="M538 462h36v24h-36z"/><path fill="#00389b" d="M512 398q0-46 44-46t44 46v8H500q-2-8 12-8z"/>
+<path stroke="#e08a0a" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" fill="none" d="m512 514-46-78 14-88M600 516l30 76-20 68"/><circle cx="482" cy="334" r="18" fill="#8d5a38"/><circle cx="608" cy="672" r="17" fill="#8d5a38"/>
+<path stroke="#0a1f4d" stroke-width="12" stroke-linecap="round" d="m484 344-8-86"/><path stroke="#fff" stroke-width="18" stroke-linecap="round" d="m424 262 104-10"/><path stroke="#0a1f4d" stroke-width="6" stroke-linecap="round" d="m422 250 106-10"/>
+</svg>

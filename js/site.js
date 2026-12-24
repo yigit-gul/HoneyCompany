@@ -1,0 +1,95 @@
+{
+  const HC = window.HC, aan = !!(HC.supabaseUrl && HC.supabaseKey);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const el = (t, tekst, a = {}) => { const e = document.createElement(t); if (tekst) e.textContent = tekst; Object.assign(e, a); return e; };
+  const api = async (pad, opt = {}) => {
+    const r = await fetch(`${HC.supabaseUrl}/rest/v1/${pad}`, { ...opt, signal: AbortSignal.timeout(10000), headers: { apikey: HC.supabaseKey, "Content-Type": "application/json", ...opt.headers } });
+    if (!r.ok) throw new Error(`Supabase ${r.status}`);
+    return r;
+  };
+  let info = { ...HC.instellingen };
+
+  // Menu
+  const knop = document.getElementById("menuknop"), menu = document.getElementById("menu");
+  const zet = (o) => { menu.classList.toggle("open", o); knop.setAttribute("aria-expanded", o); knop.textContent = o ? "Sluiten" : "Menu"; };
+  knop.addEventListener("click", () => zet(!menu.classList.contains("open")));
+  menu.addEventListener("click", (e) => e.target.closest("a") && zet(false));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("open")) { zet(false); knop.focus(); } });
+
+  // Contactgegevens: alleen tonen wat ingevuld is
+  const cijfers = (s) => s.replace(/\D/g, "").replace(/^00/, "").replace(/^0/, "32");
+  const toonContact = () => {
+    const l = [];
+    if (info.telefoon) l.push(["Bel " + info.telefoon, "tel:+" + cijfers(info.telefoon), "Bellen"]);
+    if (info.whatsapp) l.push(["WhatsApp " + info.whatsapp, "https://wa.me/" + cijfers(info.whatsapp), "WhatsApp"]);
+    if (info.email) l.push([info.email, "mailto:" + info.email]);
+    if (info.instagram) l.push(["Instagram", "https://www.instagram.com/" + encodeURIComponent(info.instagram.replace(/^@|^https?:\/\/(www\.)?instagram\.com\/|\/$/g, "")) + "/"]);
+    if (!l.length && !info.adres) return;
+    $$("[data-contact]").forEach((d) => {
+      d.replaceChildren(...l.map(([t, href]) => el("a", t, { href })));
+      if (info.adres) d.append(el("p", info.adres));
+    });
+    $$("[data-btw]").forEach((d) => (d.textContent = info.btw ? "BTW " + info.btw : ""));
+    const bel = l.filter((x) => x[2]), balk = document.querySelector("[data-belbalk]");
+    balk.replaceChildren(...bel.map(([, href, t]) => el("a", t, { href, className: "btn" })));
+    balk.hidden = !bel.length;
+  };
+  toonContact();
+
+  if (aan) {
+    api("instellingen?select=*&id=eq.1").then((r) => r.json()).then(([r]) => {
+      if (r) for (const k in r) if (r[k]) info[k] = r[k];
+      toonContact();
+    }).catch(console.warn);
+    api("openingsuren?select=*&order=dag").then((r) => r.json()).then((rijen) => {
+      const dagen = ["Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag", "Zondag"];
+      if (!rijen.some((r) => r.open_om)) return;
+      $$("[data-uren]").forEach((u) => {
+        u.querySelector("dl").replaceChildren(...rijen.map((r) => {
+          const d = el("div");
+          d.append(el("dt", dagen[r.dag - 1]), el("dd", r.open_om && r.sluit_om ? `${r.open_om.slice(0, 5)} - ${r.sluit_om.slice(0, 5)}` : "Gesloten"));
+          return d;
+        }));
+        u.hidden = false;
+      });
+    }).catch(console.warn);
+    const p = document.querySelector("[data-diensten]");
+    if (p) api("diensten?select=*&actief=eq.true&order=volgorde,id").then((r) => r.json()).then((rijen) => {
+      if (!rijen.length) return;
+      p.querySelector(".lijst").replaceChildren(...rijen.map((r) => {
+        const d = el("div");
+        d.append(el("strong", r.naam), el("b", [r.prijs || "Op offerte", r.duur].filter(Boolean).join(", ")));
+        if (r.omschrijving) d.append(el("p", r.omschrijving));
+        return d;
+      }));
+      p.hidden = false;
+    }).catch(console.warn);
+  }
+
+  // Offerteformulier
+  const f = document.getElementById("aanvraag");
+  if (f) {
+    const m = f.querySelector(".melding"), b = f.querySelector("button");
+    const meld = (t, fout) => { m.textContent = t; m.classList.toggle("fout", !!fout); m.hidden = false; };
+    f.addEventListener("input", (e) => e.target.removeAttribute("aria-invalid"));
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fout = [...f.elements].filter((x) => x.willValidate && !x.checkValidity());
+      fout.forEach((x) => x.setAttribute("aria-invalid", "true"));
+      if (fout.length) { fout[0].focus(); return meld("Vul uw naam, telefoon en een geldig e-mailadres in.", true); }
+      const d = Object.fromEntries([...new FormData(f)].map(([k, v]) => [k, v.trim()]));
+      if (d.website) return; // robot
+      delete d.website;
+      if (!aan) return meld("Dit is de testsite. Het formulier is nog niet gekoppeld, uw aanvraag is niet verstuurd.", true);
+      b.disabled = true;
+      try {
+        await api("aanvragen", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify(d) });
+        f.reset();
+        meld("Bedankt, uw aanvraag is ontvangen. Wij nemen contact met u op.");
+      } catch (err) {
+        console.warn(err);
+        meld("Versturen is niet gelukt. Probeer het opnieuw" + (info.telefoon ? ` of bel ${info.telefoon}.` : "."), true);
+      } finally { b.disabled = false; }
+    });
+  }
+}
