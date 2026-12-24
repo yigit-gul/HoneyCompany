@@ -89,6 +89,8 @@ footer .klein{display:flex;justify-content:space-between;gap:20px;border-top:1px
 .cijfers,.werk ol,.redenen>div,form{grid-template-columns:minmax(0,1fr)}.cijfers>div,.cijfers>div:first-child{padding:16px 0;border:0;border-top:1px solid var(--lijn)}.cijfers>div:first-child{border:0}
 .foot{flex-direction:column}
 .belbalk{display:flex;position:sticky;bottom:0;z-index:9;background:#fff;gap:10px;padding:10px 16px;box-shadow:0 -4px 18px #0a225926}.belbalk a{flex:1}.zweef{right:16px;bottom:16px}.belbalk:not([hidden])+.zweef{bottom:86px}
+.belbalk a{background:var(--blauw);color:#fff}.belbalk a:hover{background:var(--diep)}
+.belbalk:not([hidden]):has(a:only-child)+.zweef{bottom:10px;min-height:50px;padding:10px 20px;z-index:9;box-shadow:none}.belbalk:has(a:only-child):has(+.zweef:not(.weg)){padding-right:206px}
 }
 /* Beweging: alleen als de bezoeker dat toelaat. Zonder JavaScript is alles gewoon zichtbaar. */
 @media(prefers-reduced-motion:no-preference){
